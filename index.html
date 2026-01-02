@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>Go Nuclear</title>
+
+  <style>
+
+    body {
+
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+      background: #0f0f14;
+
+      color: #f5f5f7;
+
+      padding: 40px;
+
+      max-width: 700px;
+
+      margin: auto;
+
+    }
+
+
+
+    h1 {
+
+      font-size: 2.5rem;
+
+      margin-bottom: 5px;
+
+    }
+
+
+
+    h2 {
+
+      font-weight: 400;
+
+      color: #b0b0c3;
+
+      margin-bottom: 30px;
+
+    }
+
+
+
+    textarea, input {
+
+      width: 100%;
+
+      padding: 12px;
+
+      margin-top: 10px;
+
+      margin-bottom: 20px;
+
+      background: #1a1a22;
+
+      border: 1px solid #333;
+
+      color: #fff;
+
+      border-radius: 6px;
+
+      font-size: 1rem;
+
+    }
+
+
+
+    textarea {
+
+      min-height: 100px;
+
+      resize: vertical;
+
+    }
+
+
+
+    button {
+
+      background: #ff4d4d;
+
+      color: #fff;
+
+      border: none;
+
+      padding: 14px 20px;
+
+      font-size: 1rem;
+
+      border-radius: 6px;
+
+      cursor: pointer;
+
+      margin-bottom: 30px;
+
+    }
+
+
+
+    button:hover {
+
+      background: #ff2f2f;
+
+    }
+
+
+
+    .section {
+
+      margin-bottom: 40px;
+
+    }
+
+
+
+    label {
+
+      font-weight: 600;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+
+
+  <h1>Go Nuclear</h1>
+
+  <h2>Turn your goal into small atomic habits.</h2>
+
+
+
+  <!-- GOAL INPUT -->
+
+  <div class="section">
+
+    <label>Your Goal</label>
+
+    <textarea id="goalInput" placeholder="e.g. Start exercising consistently"></textarea>
+
+
+
+    <button onclick="generateFirstPrompt()">Ready to go nuclear ☢️</button>
+
+
+
+    <label>ChatGPT Prompt (copy & paste)</label>
+
+    <textarea id="firstPrompt" readonly></textarea>
+
+  </div>
+
+
+
+  <!-- TASK RESPONSE -->
+
+  <div class="section">
+
+    <label>Paste ChatGPT Task List Here</label>
+
+    <textarea id="taskResponse" placeholder="- Put on workout clothes&#10;- Open YouTube&#10;- Do 2 minutes of movement"></textarea>
+
+
+
+    <button onclick="generateNextPrompt()">Ready for next ➜</button>
+
+
+
+    <label>Next ChatGPT Prompt</label>
+
+    <textarea id="nextPrompt" readonly></textarea>
+
+  </div>
+
+
+
+  <script>
+
+    function generateFirstPrompt() {
+
+      const goal = document.getElementById("goalInput").value.trim();
+
+
+
+      if (!goal) {
+
+        alert("Please enter a goal.");
+
+        return;
+
+      }
+
+
+
+      const prompt = `
+
+You are an Atomic Habits coach.
+
+
+
+User goal:
+
+"${goal}"
+
+
+
+Rules:
+
+- Give ONLY 3 atomic habits
+
+- Each habit must take under 5 minutes
+
+- Make them extremely small and actionable
+
+- No explanations
+
+- No headings
+
+- No motivation
+
+- Output ONLY a simple task list
+
+
+
+Example format:
+
+- Task one
+
+- Task two
+
+- Task three
+
+      `.trim();
+
+
+
+      document.getElementById("firstPrompt").value = prompt;
+
+    }
+
+
+
+    function generateNextPrompt() {
+
+      const goal = document.getElementById("goalInput").value.trim();
+
+      const tasks = document.getElementById("taskResponse").value.trim();
+
+
+
+      if (!goal || !tasks) {
+
+        alert("Please make sure goal and completed tasks are filled.");
+
+        return;
+
+      }
+
+
+
+      const prompt = `
+
+The user is building habits using Atomic Habits principles.
+
+
+
+Original goal:
+
+"${goal}"
+
+
+
+The user has completed these tasks:
+
+${tasks}
+
+
+
+Now:
+
+- Give the NEXT 3 atomic habits only
+
+- Do NOT repeat previous tasks
+
+- Increase difficulty very slightly
+
+- Each task must take under 5 minutes
+
+- No explanations
+
+- No headings
+
+- Output ONLY a simple task list
+
+      `.trim();
+
+
+
+      document.getElementById("nextPrompt").value = prompt;
+
+    }
+
+  </script>
+
+
+
+</body>
+
+</html>
+
+
